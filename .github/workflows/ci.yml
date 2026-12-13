@@ -9,61 +9,14 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-      - name: gofmt
-        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
-      - run: go vet ./...
-      - run: go test -race -cover ./...
-      - name: integration test on a real WireGuard interface
-        run: |
-          go test -c -tags integration -o /tmp/peers.test ./internal/peers
-          sudo modprobe wireguard || { sudo apt-get install -y linux-modules-extra-$(uname -r) && sudo modprobe wireguard; }
-          sudo ip netns add wgsee-test
-          sudo ip netns exec wgsee-test /tmp/peers.test -test.run Integration -test.v
-      - name: builds for every release target
-        run: |
-          for t in linux/amd64 linux/arm64; do
-            GOOS=${t%/*} GOARCH=${t#*/} CGO_ENABLED=0 go build -o /dev/null .
-          done
-
-  vulncheck:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version: stable # govulncheck itself needs a recent Go
-      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
-
-  # goreleaser cannot be run by hand on every change, so check here that the
-  # release config still builds, and that the .deb has what we promise.
-  package:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-      - uses: anchore/sbom-action/download-syft@v0
-      - uses: goreleaser/goreleaser-action@v7
-        with:
-          distribution: goreleaser
-          version: "~> v2"
-          args: release --snapshot --clean --skip=publish,sign
-      - name: check the .deb
-        run: |
-          deb=$(ls dist/wgsee_*_amd64.deb)
-          dpkg-deb --info "$deb"
-          dpkg-deb -f "$deb" Recommends | grep -qx qrencode
-          dpkg-deb -c "$deb" | grep -q ' ./usr/bin/wgsee$'
-          dpkg-deb -c "$deb" | grep -q ' ./usr/share/man/man1/wgsee.1.gz$'
-          ls dist/wgsee_linux_amd64.tar.gz
-          ls dist/wgsee_linux_amd64.tar.gz.sbom.json
+  ci:
+    uses: ttysee/.github/.github/workflows/ci-go.yml@main
+    with:
+      # Add, disable, enable and delete a peer on a real WireGuard interface,
+      # in a throwaway network namespace.
+      extra-test: |
+        go test -c -tags integration -o /tmp/peers.test ./internal/peers
+        sudo modprobe wireguard || { sudo apt-get install -y linux-modules-extra-$(uname -r) && sudo modprobe wireguard; }
+        sudo ip netns add wgsee-test
+        sudo ip netns exec wgsee-test /tmp/peers.test -test.run Integration -test.v
+      deb-check: dpkg-deb -f "$DEB" Recommends | grep -qx qrencode
