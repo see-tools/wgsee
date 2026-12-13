@@ -8,7 +8,7 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/see-tools/wgsee/internal/wg"
+	"github.com/ttysee/wgsee/internal/wg"
 )
 
 // Status prints one reading of the interface and returns: a table, or JSON for

@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/see-tools/wgsee/internal/conf"
+	"github.com/ttysee/wgsee/internal/conf"
 )
 
 // The checks in this file let the UI report a mistake at the moment it is made,

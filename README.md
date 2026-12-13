@@ -4,10 +4,10 @@
 
 **See your WireGuard server at a glance. Nothing changes unless you say so.**
 
-[![CI](https://github.com/see-tools/wgsee/actions/workflows/ci.yml/badge.svg)](https://github.com/see-tools/wgsee/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/see-tools/wgsee?sort=semver&color=7C5CE0)](https://github.com/see-tools/wgsee/releases)
-[![License: MIT](https://img.shields.io/github/license/see-tools/wgsee?color=7C5CE0)](LICENSE)
-[![Go version](https://img.shields.io/github/go-mod/go-version/see-tools/wgsee?color=7C5CE0)](go.mod)
+[![CI](https://github.com/ttysee/wgsee/actions/workflows/ci.yml/badge.svg)](https://github.com/ttysee/wgsee/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ttysee/wgsee?sort=semver&color=7C5CE0)](https://github.com/ttysee/wgsee/releases)
+[![License: MIT](https://img.shields.io/github/license/ttysee/wgsee?color=7C5CE0)](LICENSE)
+[![Go version](https://img.shields.io/github/go-mod/go-version/ttysee/wgsee?color=7C5CE0)](go.mod)
 ![Platform: Linux](https://img.shields.io/badge/platform-linux-7C5CE0)
 ![Default mode: read-only](https://img.shields.io/badge/default-read--only-7C5CE0)
 [![Signed releases](https://img.shields.io/badge/releases-signed%20with%20cosign-7C5CE0)](#verifying-a-download)
@@ -34,7 +34,7 @@ A Linux terminal UI that shows who is connected, how much each peer transfers an
 ## Quick start
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/see-tools/wgsee/main/install.sh | sh   # install
+curl -fsSL https://raw.githubusercontent.com/ttysee/wgsee/main/install.sh | sh   # install
 wgsee                                                                                 # watch (read-only)
 wgsee -dm                                                                             # WireGuard in Docker, with management
 ```
@@ -58,10 +58,10 @@ wgsee -dm                                                                       
 ## Install
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/see-tools/wgsee/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/ttysee/wgsee/main/install.sh | sh
 ```
 
-On Debian and Ubuntu you can use the `.deb` from the [Releases](https://github.com/see-tools/wgsee/releases) page instead (amd64 and arm64). It also suggests `qrencode`, which is needed to show QR codes:
+On Debian and Ubuntu you can use the `.deb` from the [Releases](https://github.com/ttysee/wgsee/releases) page instead (amd64 and arm64). It also suggests `qrencode`, which is needed to show QR codes:
 
 ```sh
 sudo apt install ./wgsee_<version>_amd64.deb
@@ -74,7 +74,7 @@ Release files can be checked, see [Verifying a download](#verifying-a-download).
 Or build from source (Go version specified in `go.mod`):
 
 ```sh
-git clone https://github.com/see-tools/wgsee && cd wgsee
+git clone https://github.com/ttysee/wgsee && cd wgsee
 make install
 ```
 
@@ -196,13 +196,13 @@ See [SECURITY.md](SECURITY.md) to report a problem.
 
 ```sh
 cosign verify-blob \
-  --certificate-identity 'https://github.com/see-tools/wgsee/.github/workflows/release.yml@refs/tags/v0.1.0' \
+  --certificate-identity 'https://github.com/ttysee/wgsee/.github/workflows/release.yml@refs/tags/v0.1.0' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
   --bundle checksums.txt.sigstore.json checksums.txt
 sha256sum --check --ignore-missing checksums.txt
 ```
 
-Use the tag of the release you downloaded in place of `v0.1.0`. `apt` does not check a `.deb` installed from a file, so this is the check that covers it. Releases up to 0.2.0 were signed while the project was at `maksim-chmel/wgsee`: for those, use that path in `--certificate-identity`.
+Use the tag of the release you downloaded in place of `v0.1.0`. `apt` does not check a `.deb` installed from a file, so this is the check that covers it. Releases after 0.2.0 up to 0.3.0 were signed while the project was at `see-tools/wgsee`: for those, use that path in `--certificate-identity`. Releases up to 0.2.0 were signed while the project was at `maksim-chmel/wgsee`: for those, use that path in `--certificate-identity`.
 
 ## Protection against mistakes
 
@@ -252,6 +252,15 @@ make cover
 `make integration` runs the add, disable, enable and delete cycle on a real WireGuard interface inside a throwaway network namespace (needs root and the `wireguard` kernel module). CI runs it too.
 
 Peer changes are tested against a fake kernel interface and temporary configuration directories; tests do not require root or a running WireGuard interface.
+
+## Part of ttysee
+
+wgsee is one of the [ttysee](https://ttysee.de) tools: small terminal UIs that show the state of a
+service on a Linux server and change nothing unless you say so. Each tool
+answers one question, reads by default, runs no background service and makes
+no network connections of its own.
+
+See also: [wgsee](https://github.com/ttysee/wgsee) (WireGuard) · [ngxsee](https://github.com/ttysee/ngxsee) (nginx) · [ttysee.de](https://ttysee.de)
 
 ## License
 

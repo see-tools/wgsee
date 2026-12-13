@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/see-tools/wgsee/internal/wg"
+	"github.com/ttysee/wgsee/internal/wg"
 )
 
 // sshClient returns the address of the SSH client this program is being run

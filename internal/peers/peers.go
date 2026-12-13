@@ -23,7 +23,7 @@ import (
 	"golang.zx2c4.com/wireguard/wgctrl"
 	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
 
-	"github.com/see-tools/wgsee/internal/conf"
+	"github.com/ttysee/wgsee/internal/conf"
 )
 
 // Kernel applies changes to the running interface.

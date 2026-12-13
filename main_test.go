@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/see-tools/wgsee/internal/wg"
+	"github.com/ttysee/wgsee/internal/wg"
 )
 
 func TestParseArgs(t *testing.T) {

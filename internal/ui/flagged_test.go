@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/see-tools/wgsee/internal/wg"
+	"github.com/ttysee/wgsee/internal/wg"
 )
 
 // withSilentPeer adds a peer that has been silent for 8 days: a warning.

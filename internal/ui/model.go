@@ -13,10 +13,10 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/see-tools/wgsee/internal/conf"
-	"github.com/see-tools/wgsee/internal/names"
-	"github.com/see-tools/wgsee/internal/peers"
-	"github.com/see-tools/wgsee/internal/wg"
+	"github.com/ttysee/wgsee/internal/conf"
+	"github.com/ttysee/wgsee/internal/names"
+	"github.com/ttysee/wgsee/internal/peers"
+	"github.com/ttysee/wgsee/internal/wg"
 )
 
 const (

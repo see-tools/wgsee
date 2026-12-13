@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The project moved to the ttysee organisation: github.com/ttysee/wgsee. The Go module path is now `github.com/ttysee/wgsee`. Releases up to 0.3.0 were signed while it was at `see-tools/wgsee`: to verify them, use that path in `--certificate-identity`.
+
 ## 0.3.0
 
 - `--check`: like `--status`, and the exit status says whether anything is wrong, for scripts and cron. 0 no warnings, 1 warnings, 2 WireGuard could not be read. Notes are not warnings. It only reads, so it cannot be combined with `--manage`.
