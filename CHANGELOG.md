@@ -2,7 +2,14 @@
 
 ## Unreleased
 
+- The `.deb` package names ttysee <info@ttysee.de> as its maintainer.
+- The old project page `docs/index.html` is removed; the site is [ttysee.de](https://ttysee.de).
+
+## 0.3.1 - 2026-12-13
+
 - The project moved to the ttysee organisation: github.com/ttysee/wgsee. The Go module path is now `github.com/ttysee/wgsee`. Releases up to 0.3.0 were signed while it was at `see-tools/wgsee`: to verify them, use that path in `--certificate-identity`.
+- Releases are built and signed by the shared ttysee release workflow. The README shows how to verify them.
+- Updated dependencies: golang.org/x/crypto 0.52.0, golang.org/x/net 0.55.0.
 
 ## 0.3.0
 
